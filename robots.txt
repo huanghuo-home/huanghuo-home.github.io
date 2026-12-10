@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://huanghuo-home.github.io/sitemap.xml

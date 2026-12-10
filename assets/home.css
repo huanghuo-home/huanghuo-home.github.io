@@ -1,0 +1,99 @@
+* {box-sizing:border-box}
+:root {color-scheme:dark;--gold:#ffd21c;--gold-end:#ffae35;--text:#fafafa;--gutter:20px}
+body {margin:0;background:#0a0a0b;color:var(--text);font:16px/1.5 system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
+/* 回家的路:参考 aihuangdou.com/go-home 的分区卡片结构,保留黄火金色，内容区独立限制为参考页的 980px。
+   线路/永久地址/更多地址/联系方式条数均由后台配置决定,布局按 1~N 条自适应。 */
+.addr-page { --addr-surface: #131316; --addr-line: rgba(255,255,255,.08); --addr-muted: #9a9aa3; --addr-chip: rgba(255,255,255,.05);
+  --addr-green: #4ade80; --addr-orange: #fb923c; --addr-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  padding: 24px 0 56px; }
+.addr-page > .wrap { width: calc(100% - 2 * var(--gutter)); max-width: 980px; margin-inline: auto; padding-inline: 0; }
+.addr-page svg { display: block; }
+.addr-page button { font-family: inherit; }
+.addr-page a:focus-visible,
+.addr-page button:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+.addr-page .hg-breadcrumb { margin-bottom: 0; }
+:where(.addr-hero, .addr-section) :is(h2, h3, p) { margin: 0; }
+
+/* 顶部卡片 */
+.addr-hero { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 44px 24px 34px;
+  border: 1px solid rgba(255,210,28,.16); border-radius: 20px;
+  background: linear-gradient(rgba(10,10,11,.35), rgba(10,10,11,.35)), url("./home-route-hero.webp") center / cover no-repeat, #111113; }
+.addr-hero__brand { display: flex; align-items: center; gap: 10px; color: var(--gold); font-size: 22px; font-weight: 900; font-style: italic; text-decoration: none; }
+.addr-hero__brand img { inline-size: 40px; aspect-ratio: 1; object-fit: contain; }
+.addr-hero__badge { display: inline-flex; align-items: center; gap: 6px; margin-top: 18px; padding: 5px 12px; border: 1px solid rgba(255,210,28,.28);
+  border-radius: 999px; background: rgba(255,210,28,.1); color: var(--gold); font-size: 12px; font-weight: 700; }
+.addr-hero__badge-icon { inline-size: 14px; aspect-ratio: 1; flex: none; }
+.addr-hero h1 { margin: 14px 0 0; color: var(--text); font-size: clamp(22px, 3.2vw, 32px); font-weight: 900; line-height: 1.3; }
+.addr-hero__desc { max-width: 720px; margin-top: 12px; color: #c4c4cc; font-size: 14px; line-height: 1.85; }
+.addr-hero__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; width: 100%; max-width: 380px; margin-top: 22px; }
+.addr-hero__actions .addr-btn { flex: 1 1 150px; height: 46px; font-size: 15px; }
+.addr-hero__note { margin-top: 16px; color: #a1a1aa; font-size: 12px; }
+
+/* 按钮 */
+.addr-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 44px; padding: 0 18px; border: 1px solid transparent;
+  border-radius: 999px; cursor: pointer; font-size: 14px; font-weight: 700; line-height: 1; text-decoration: none; white-space: nowrap; transition: opacity .2s, background-color .2s; }
+.addr-btn:hover { opacity: .88; }
+.addr-btn--primary { background: linear-gradient(135deg, var(--gold), var(--gold-end)); color: #111; }
+.addr-btn--secondary { border-color: rgba(255,210,28,.35); background: rgba(10,10,11,.4); color: var(--gold); font-weight: 600; }
+.addr-btn__icon { inline-size: 16px; aspect-ratio: 1; }
+.addr-chip-btn { display: inline-flex; flex: none; align-items: center; gap: 5px; height: 36px; padding: 0 12px; border: 1px solid rgba(255,255,255,.12);
+  border-radius: 999px; background: transparent; color: #e4e4e7; cursor: pointer; font-size: 13px; transition: border-color .2s, color .2s; }
+.addr-chip-btn:hover { border-color: rgba(255,210,28,.45); color: var(--gold); }
+.addr-copy-btn__icon { inline-size: 14px; aspect-ratio: 1; flex: none; }
+.addr-btn .addr-copy-btn__icon { display: none; }
+.addr-chip-btn > span { order: 2; }
+.addr-copy-btn[data-state="success"] { color: var(--addr-green); }
+.addr-copy-btn[data-state="error"] { color: #f86f6f; }
+
+/* 分区 */
+.addr-section { margin-top: 36px; }
+.addr-section__head { display: flex; align-items: flex-start; gap: 14px; margin-bottom: 16px; }
+.addr-section__icon { display: grid; place-items: center; inline-size: 40px; block-size: 40px; flex: none; border: 1px solid rgba(255,210,28,.22);
+  border-radius: 12px; background: rgba(255,210,28,.1); color: var(--gold); }
+.addr-section__icon svg { inline-size: 20px; block-size: 20px; }
+.addr-section__titles { min-width: 0; }
+.addr-section__head h2 { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; color: var(--text); font-size: 20px; font-weight: 700; line-height: 1.4; }
+.addr-section__desc { margin-top: 6px; color: var(--addr-muted); font-size: 13px; line-height: 1.7; }
+.addr-tag { padding: 2px 9px; border: 1px solid; border-radius: 999px; font-size: 11px; font-weight: 700; line-height: 1.5; }
+.addr-tag--gold { border-color: rgba(255,210,28,.28); background: rgba(255,210,28,.1); color: var(--gold); }
+.addr-tag--green { border-color: rgba(34,197,94,.3); background: rgba(34,197,94,.12); color: var(--addr-green); }
+.addr-tag--orange { border-color: rgba(251,146,60,.3); background: rgba(251,146,60,.12); color: var(--addr-orange); }
+
+/* 国内线路:一条一行,条数不限 */
+.addr-line-grid,
+.addr-perm-box { display: flex; flex-direction: column; gap: 12px; }
+.addr-line-card { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px; padding: 18px 20px; border: 1px solid var(--addr-line);
+  border-radius: 14px; background: var(--addr-surface); }
+.addr-line-card--first { border-color: rgba(255,210,28,.24); }
+.addr-line-card__meta { flex: 1 1 220px; min-width: 0; }
+.addr-line-card__meta h3 { color: var(--addr-muted); font-size: 12px; font-weight: 500; }
+.addr-line-card__domain { display: inline-block; margin-top: 6px; color: var(--text); font-family: var(--addr-mono); font-size: 22px; font-weight: 600;
+  text-decoration: none; overflow-wrap: anywhere; }
+.addr-line-card__domain:hover { color: var(--gold); }
+.addr-line-card__actions { display: flex; flex: 1 1 260px; gap: 8px; max-width: 320px; }
+.addr-line-card__actions .addr-btn { flex: 1; }
+
+
+p.addr-section__desc {margin-top:6px}
+.addr-footer {color:#aaaab3;font-size:13px;margin-top:26px}
+.addr-hero__desc,.addr-hero__note {margin-bottom:0}
+.addr-line-card__actions button {height:44px}
+@media (max-width:600px) {
+ :root {--gutter:14px}
+ .addr-page {padding-top:14px}
+ .addr-hero {padding:30px 16px 24px}
+ .addr-hero__actions {max-width:330px}
+ .addr-section {margin-top:24px}
+ .addr-line-card {padding:14px;gap:12px}
+ .addr-line-card__actions {max-width:none}
+}
+[hidden] {display:none!important}
+
+.main-domain {display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px 12px;margin-top:20px;color:#c4c4cc;font-size:14px}
+.main-domain a,.contact-link {color:var(--text);font-weight:650;text-underline-offset:4px;overflow-wrap:anywhere}
+.main-domain a {font-size:18px}
+.contact-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,350px),1fr));gap:12px}
+.contact-row {display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px;border:1px solid var(--addr-line);border-radius:14px;background:var(--addr-surface)}
+.contact-row h3 {font-size:13px;color:#c4c4cc;font-weight:500;margin:0 0 5px}
+.contact-row div {min-width:0}
+#contacts {font-size:20px;margin:0 0 16px}
